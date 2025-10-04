@@ -1,0 +1,44 @@
+:host {
+    display: block;
+}
+
+/* Parent container */
+.feedback-container {
+    padding: 20px;
+    background-color: #2a96c1; /* same as dashboard */
+	border-radius: 20px;
+}
+
+/* Section Heading */
+.feedback-heading {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: #ffffff; /* white text */
+}
+
+/* Cards */
+.custom-card {
+    background-color: #f0f8fb; /* light blue */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+	border-radius: 20px;
+}
+
+/* Empty state message */
+.empty-state {
+    text-align: center;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+.empty-state p {
+    color: #174a5c;
+    font-weight: 500;
+}
+
+/* Subheading for table */
+.table-subheading {
+    color: #174a5c;
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+}

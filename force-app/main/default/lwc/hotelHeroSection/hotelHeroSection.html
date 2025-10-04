@@ -1,0 +1,32 @@
+<template>
+    <div class="carousel-container"
+         onmouseenter={pauseAutoScroll} onmouseleave={startAutoScroll}>
+
+        <!-- Left Arrow -->
+        <button class="slds-button slds-button_icon carousel-btn"
+                onclick={prevImage} title="Previous">
+            <lightning-icon icon-name="utility:chevronleft" size="small"></lightning-icon>
+        </button>
+
+        <!-- Image Wrapper -->
+        <div class="carousel-image-wrapper">
+            <img src={currentImage} alt="carousel image" class="carousel-image"/>
+        </div>
+
+        <!-- Right Arrow -->
+        <button class="slds-button slds-button_icon carousel-btn"
+                onclick={nextImage} title="Next">
+            <lightning-icon icon-name="utility:chevronright" size="small"></lightning-icon>
+        </button>
+    </div>
+
+    <!-- Dots Indicator -->
+    <div class="slds-grid slds-grid_align-center slds-m-top_small">
+        <template for:each={dotList} for:item="dot">
+            <span key={dot.index}
+                  class={dot.className}
+                  onclick={handleDotClick}
+                  data-index={dot.index}></span>
+        </template>
+    </div>
+</template>

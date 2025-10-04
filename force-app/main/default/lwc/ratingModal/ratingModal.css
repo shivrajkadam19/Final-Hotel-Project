@@ -1,0 +1,13 @@
+.star-container {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 1rem 0;
+}
+.star {
+    cursor: pointer;
+    --slds-c-icon-color-foreground-default: #ccc; /* default grey */
+}
+.star.filled {
+    --slds-c-icon-color-foreground-default: #ffc700; /* gold */
+}

@@ -1,0 +1,56 @@
+.carousel-container {
+    width: 100%;
+    height: 600px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background-color: #000;
+}
+
+.carousel-image-wrapper {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.carousel-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    z-index: 10;
+    margin: 0 1rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+
+.carousel-btn:first-of-type {
+    left: 1rem; /* Left arrow */
+}
+
+.carousel-btn:last-of-type {
+    right: 1rem; /* Right arrow */
+}
+
+.carousel-dot {
+    height: 12px;
+    width: 12px;
+    margin: 0 6px;
+    background-color: #d8dde6;
+    border-radius: 50%;
+    display: inline-block;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.carousel-dot.active {
+    background-color: #0176d3; /* SLDS blue */
+}

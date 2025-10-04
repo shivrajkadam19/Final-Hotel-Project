@@ -1,0 +1,64 @@
+<template>
+    <div class="feedback-container slds-grid slds-wrap slds-gutters">
+
+        <div class="slds-col slds-size_1-of-1">
+            <template if:true={hasPendingRequests}>
+                <h2 class="feedback-heading slds-p-left_large">Pending Feedback</h2>
+                <div class="slds-grid slds-wrap slds-m-bottom_medium">
+                    <template for:each={pendingRequests} for:item="req">
+                        <div key={req.Id}
+                            class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_small" style="border-radius:20px;">
+                            <lightning-card title={req.Name} icon-name="standard:service_request" class="custom-card">
+                                <div class="slds-m-around_medium">
+                                    <p><b>Request Type:</b> {req.Request_Type__c}</p>
+                                    <p><b>Description:</b> {req.Description__c}</p>
+                                    <p><b>Status:</b> {req.Status__c}</p>
+
+                                    <div class="slds-m-top_medium">
+                                        <lightning-button label="Give Feedback" variant="brand-outline"
+                                            data-id={req.Id} data-name={req.Name}
+                                            onclick={handleOpenRatingModal}>
+                                        </lightning-button>
+                                    </div>
+                                </div>
+                            </lightning-card>
+                        </div>
+                    </template>
+                </div>
+            </template>
+
+            <template if:false={hasPendingRequests}>
+                <div class="empty-state slds-p-around_medium">
+                    <lightning-icon icon-name="utility:check" alternative-text="All Done" size="medium"></lightning-icon>
+                    <p class="slds-text-heading_small slds-m-top_small">No pending feedback requests 🎉</p>
+                </div>
+            </template>
+        </div>
+
+        <div class="slds-col slds-size_1-of-1 slds-m-top_medium">
+            <lightning-card title="All Service Requests" icon-name="standard:orders" class="custom-card">
+                <div class="slds-p-around_medium">
+                    <p class="table-subheading">Below are all your service requests.</p>
+
+                    <template if:true={hasAllRequests}>
+                        <lightning-datatable
+                            key-field="Id"
+                            data={allRequests}
+                            columns={columns}
+                            hide-checkbox-column="true"
+                            show-row-number-column="true">
+                        </lightning-datatable>
+                    </template>
+
+                    <template if:false={hasAllRequests}>
+                        <div class="empty-state slds-p-around_medium">
+                            <lightning-icon icon-name="utility:info_alt" alternative-text="No Data" size="medium"></lightning-icon>
+                            <p class="slds-text-heading_small slds-m-top_small">No service requests found.</p>
+                        </div>
+                    </template>
+                </div>
+            </lightning-card>
+        </div>
+
+    </div>
+</template>

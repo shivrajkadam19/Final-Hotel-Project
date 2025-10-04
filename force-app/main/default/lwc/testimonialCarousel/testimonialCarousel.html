@@ -1,0 +1,36 @@
+<template>
+    <section class="testimonial-section">
+        <h2 class="section-title">What Our Guests Say</h2>
+
+        <div class="testimonial-carousel"
+             onmouseenter={pauseAutoScroll}
+             onmouseleave={startAutoScroll}>
+
+            <!-- Testimonial Card -->
+            <template if:true={currentTestimonial}>
+                <div class="testimonial-card">
+                    <span class="quote-icon">❝</span>
+
+                    <img src={currentTestimonial.image} alt={currentTestimonial.name} class="guest-image"/>
+
+                    <p class="guest-feedback">"{currentTestimonial.feedback}"</p>
+                    <h4 class="guest-name">— {currentTestimonial.name}</h4>
+                </div>
+            </template>
+
+            <!-- Navigation -->
+            <button class="nav-btn prev" onclick={prevTestimonial}>‹</button>
+            <button class="nav-btn next" onclick={nextTestimonial}>›</button>
+        </div>
+
+        <!-- Dots -->
+        <div class="dots">
+            <template for:each={testimonials} for:item="t">
+                <span key={t.id}
+                      data-index={t.id}
+                      class={t.className}
+                      onclick={handleDotClick}></span>
+            </template>
+        </div>
+    </section>
+</template>

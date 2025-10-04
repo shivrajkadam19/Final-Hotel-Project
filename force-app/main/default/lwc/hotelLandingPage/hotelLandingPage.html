@@ -1,0 +1,39 @@
+<template>
+    <div class="landing-container slds-grid slds-wrap">
+        <!-- Left Side - About Us -->
+        <div class="slds-col slds-size_1-of-2 about-section">
+            <lightning-card title="About Our Hotel" icon-name="standard:company">
+                <div class="slds-p-around_medium">
+                    <p>
+                        Welcome to <strong>Sunrise Hotel</strong>, your home away from home.
+                        We offer world-class services, cozy rooms, and fine dining.
+                        Located at the heart of the city, we provide the perfect stay
+                        for both leisure and business travelers.
+                    </p>
+                    <p class="slds-m-top_small">
+                        🌟 5-Star Rated | 🛏️ Luxury Suites | 🍴 Multi-Cuisine Restaurant
+                    </p>
+                </div>
+            </lightning-card>
+        </div>
+
+        <!-- Right Side - Map -->
+        <div class="slds-col slds-size_1-of-2 map-section">
+            <lightning-card title="Find Us" icon-name="utility:map">
+                <div class="slds-p-around_medium">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d119270.43489814327!2d77.67934392453887!3d20.904227819740118!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bd6a4a67774bc15%3A0x3c7b3f78ca4f9635!2z4KSF4KSu4KSw4KS-4KS14KSk4KWALCDgpK7gpLngpL7gpLDgpL7gpLfgpY3gpJ_gpY3gpLA!5e0!3m2!1shi!2sin!4v1759139109379!5m2!1shi!2sin"
+                        width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </lightning-card>
+        </div>
+    </div>
+
+    <lightning-card title="Find Us" icon-name="utility:map">
+        <div class="slds-p-around_medium">
+            <lightning-formatted-rich-text value={mapIframe}></lightning-formatted-rich-text>
+        </div>
+    </lightning-card>
+
+</template>

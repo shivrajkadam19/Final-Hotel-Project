@@ -1,0 +1,12 @@
+<template>
+    <lightning-card title="Open Service Requests" icon-name="standard:service_request">
+        <lightning-datatable
+            key-field="id"
+            data={requests}
+            columns={columns}
+            hide-checkbox-column="true"
+            show-row-number-column="true"
+            onrowaction={handleRowAction}>
+        </lightning-datatable>
+    </lightning-card>
+</template>

@@ -1,0 +1,31 @@
+<template>
+    <lightning-modal-header label="Rate Your Service"></lightning-modal-header>
+
+    <lightning-modal-body>
+        <h1>{recordName}</h1>
+        <div class="star-container">
+            <template for:each={stars} for:item="star">
+                <lightning-icon
+                    key={star.value}
+                    icon-name={star.icon}
+                    alternative-text="star"
+                    size="large"
+                    class={star.className}
+                    data-value={star.value}
+                    onclick={handleStarClick}>
+                </lightning-icon>
+            </template>
+        </div>
+
+        <lightning-textarea
+            label="Feedback"
+            value={feedback}
+            onchange={handleFeedbackChange}>
+        </lightning-textarea>
+    </lightning-modal-body>
+
+    <lightning-modal-footer>
+        <lightning-button label="Cancel" onclick={handleCancel}></lightning-button>
+        <lightning-button variant="brand" label="Submit" onclick={handleSubmit}></lightning-button>
+    </lightning-modal-footer>
+</template>

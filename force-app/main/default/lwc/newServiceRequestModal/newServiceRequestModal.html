@@ -1,0 +1,41 @@
+<template>
+    <lightning-modal-header label="New Service Request"></lightning-modal-header>
+
+    <lightning-modal-body>
+        <lightning-combobox
+            name="room"
+            label="Select Room"
+            value={selectedRoom}
+            options={roomOptions}
+            onchange={handleRoomChange}>
+        </lightning-combobox>
+
+        <lightning-combobox
+            name="priority"
+            label="Priority"
+            value={priority}
+            options={priorityOptions}
+            onchange={handlePriorityChange}>
+        </lightning-combobox>
+
+        <lightning-combobox
+            name="requestType"
+            label="Request Type"
+            value={requestType}
+            options={requestTypeOptions}
+            onchange={handleRequestTypeChange}>
+        </lightning-combobox>
+
+        <lightning-textarea
+            name="description"
+            label="Description"
+            value={description}
+            onchange={handleDescriptionChange}>
+        </lightning-textarea>
+    </lightning-modal-body>
+
+    <lightning-modal-footer>
+        <lightning-button label="Clear" onclick={handleClear}></lightning-button>
+        <lightning-button variant="brand" label="Save" onclick={handleSave}></lightning-button>
+    </lightning-modal-footer>
+</template>

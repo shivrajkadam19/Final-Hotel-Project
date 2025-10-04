@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cleaning_Status__c</fullName>
+    <label>Cleaning Status</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Dirty</fullName>
+                <default>false</default>
+                <label>Dirty</label>
+            </value>
+            <value>
+                <fullName>Cleaning</fullName>
+                <default>false</default>
+                <label>Cleaning</label>
+            </value>
+            <value>
+                <fullName>Cleaned</fullName>
+                <default>false</default>
+                <label>Cleaned</label>
+            </value>
+            <value>
+                <fullName>Inspected</fullName>
+                <default>false</default>
+                <label>Inspected</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

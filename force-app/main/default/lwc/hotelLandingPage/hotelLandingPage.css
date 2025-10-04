@@ -1,0 +1,15 @@
+.landing-container {
+    min-height: 100vh;
+}
+
+.about-section {
+    padding: 1rem;
+}
+
+.map-section {
+    padding: 1rem;
+}
+
+iframe {
+    border-radius: 10px;
+}

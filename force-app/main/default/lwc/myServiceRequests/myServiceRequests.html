@@ -1,0 +1,17 @@
+<template>
+    <lightning-card title="My Service Requests" icon-name="standard:service_request">
+        <template if:true={requests}>
+            <lightning-datatable
+                key-field="id"
+                data={requests}
+                columns={columns}
+                onrowaction={handleRowAction}
+                hide-checkbox-column = false
+                >
+            </lightning-datatable>
+        </template>
+        <template if:true={error}>
+            <p class="slds-text-color_error">Error loading data</p>
+        </template>
+    </lightning-card>
+</template>
